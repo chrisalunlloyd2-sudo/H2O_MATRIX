@@ -2,11 +2,20 @@ import os
 
 # CIRCUIT BREAKER: Monitors stagnation counters
 class Watchdog:
+    """Watchdog (class)."""
     def __init__(self, max_rounds=5):
+        """Init.
+
+        Args: max_rounds.
+        """
         self.stuck_rounds = 0
         self.max_rounds = int(os.getenv("STAGNATION_FLOOR", max_rounds))
 
     def check_stagnation(self, improvement):
+        """Check stagnation.
+
+        Args: improvement.
+        """
         if improvement <= 0:
             self.stuck_rounds += 1
         else:
@@ -30,6 +39,7 @@ class Watchdog:
         return {}
 
     def trigger_cloud_escalation(self):
+        """Trigger cloud escalation (function)."""
         print(" [!] CIRCUIT BREAKER TRIPPED: Escalating to Gemini Cloud API after 5 rounds...")
         self.stuck_rounds = 0
         return "def algorithm():\n    # Cloud-Optimized Logic\n    return True"
