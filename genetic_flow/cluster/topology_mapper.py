@@ -5,6 +5,7 @@ import time
 DB_PATH = os.path.expanduser("~/.matrix_ide/database/ledger.db")
 
 def initialize_cluster_table():
+    """Initialize cluster table (function)."""
     conn = sqlite3.connect(DB_PATH)
     conn.execute("CREATE TABLE IF NOT EXISTS cluster_nodes (id INTEGER PRIMARY KEY, status TEXT, last_heartbeat INTEGER)")
     # Seed local node
