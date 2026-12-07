@@ -7,6 +7,10 @@ STEPS_FILE = "900_STEPS_SINGULARITY.md"
 LOG_FILE = "SCIENTIFIC_LOG.md"
 
 def log_scientific_step(step_num, step_desc, observation, hypothesis, experiment, result):
+    """Log scientific step.
+
+    Args: step_num, step_desc, observation, hypothesis, experiment, result.
+    """
     with open(LOG_FILE, "a") as f:
         f.write(f"\n## Step {step_num}: {step_desc}\n")
         f.write(f"- **Observation**: {observation}\n")
@@ -17,6 +21,7 @@ def log_scientific_step(step_num, step_desc, observation, hypothesis, experiment
         f.write("-" * 20 + "\n")
 
 def get_next_step():
+    """Get next step (function)."""
     with open(STEPS_FILE, "r") as f:
         content = f.read()
 
@@ -26,6 +31,10 @@ def get_next_step():
     return None, None
 
 def mark_step_complete(step_num):
+    """Mark step complete.
+
+    Args: step_num.
+    """
     with open(STEPS_FILE, "r") as f:
         content = f.read()
 
@@ -36,6 +45,10 @@ def mark_step_complete(step_num):
 def run_with_limits(command):
     # taskset -c 0,1,2 pins to 3 cores
     # We use a 1:3 work:rest ratio to approximate 25% CPU cap if cpulimit is missing
+    """Run with limits.
+
+    Args: command.
+    """
     print(f"Executing: {command} (Pinned to cores 0,1,2)")
     start_time = time.time()
 
@@ -57,6 +70,10 @@ def run_with_limits(command):
     return stdout, stderr
 
 def execute_step(step_num, step_desc):
+    """Execute step.
+
+    Args: step_num, step_desc.
+    """
     observation = f"System is ready to execute Step {step_num}."
     hypothesis = f"Executing the mutation pass will successfully modify the AST without crashing."
 
