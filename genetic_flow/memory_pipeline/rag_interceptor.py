@@ -9,6 +9,10 @@ class SimpleEmbedder:
     """Computes fixed-dimension semantic vector via hashing."""
     def embed(self, text):
         # 384-dimensional vector based on MD5-based dispersion (proxy for 384-dim model)
+        """Embed.
+
+        Args: text.
+        """
         vec = [0.0] * 384
         for i, char in enumerate(text[:1000]):
             idx = (ord(char) + i) % 384
@@ -16,7 +20,9 @@ class SimpleEmbedder:
         return vec
 
 class RAGInterceptor:
+    """RAGInterceptor (class)."""
     def __init__(self):
+        """Init (function)."""
         self.db_path = os.path.expanduser("~/.matrix_ide/database/memory_foundation.db")
         self.embedder = SimpleEmbedder()
 
